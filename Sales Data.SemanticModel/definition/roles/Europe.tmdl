@@ -1,0 +1,7 @@
+role Europe
+	modelPermission: read
+
+	tablePermission Data = [Region] = "Europe"
+
+	annotation PBI_Id = 9780395e88e64c8a83846fbd630b30f0
+

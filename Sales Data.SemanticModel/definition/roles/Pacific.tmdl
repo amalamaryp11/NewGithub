@@ -1,0 +1,7 @@
+role Pacific
+	modelPermission: read
+
+	tablePermission Data = [Region] = "Pacific"
+
+	annotation PBI_Id = 351fed122a4b491196f23dbdc8db5a5a
+

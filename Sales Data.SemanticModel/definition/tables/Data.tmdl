@@ -1,0 +1,90 @@
+table Data
+	lineageTag: d4fc7133-b783-4ffe-a137-ac6e01fb6ac4
+
+	column Region
+		dataType: string
+		lineageTag: d5353799-fdf3-4a83-a184-2acc8b12963e
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 68a325c2-8a6f-4914-81b4-41c9a479e365
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business Segment'
+		dataType: string
+		lineageTag: ad00d248-43b3-4542-b429-3ef5c1aa0f74
+		summarizeBy: none
+		sourceColumn: Business Segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesDate
+		dataType: dateTime
+		formatString: mm/dd/yyyy
+		lineageTag: 70761d13-dde9-45ec-9232-a8de12dfd199
+		summarizeBy: none
+		sourceColumn: SalesDate
+
+		variation Variation
+			isDefault
+			relationship: e675aa70-4961-4e6e-a760-7ce4faa9fa40
+			defaultHierarchy: LocalDateTable_dcaf5104-ad60-4228-afe3-2ae11853f985.'Date Hierarchy'
+
+		changedProperty = FormatString
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column ListPrice
+		dataType: double
+		lineageTag: f9f33c02-4b28-4a94-862e-5ce82ef26a67
+		summarizeBy: sum
+		sourceColumn: ListPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OrderQty
+		dataType: int64
+		formatString: 0
+		lineageTag: a558f019-fc9f-44a3-8c26-5a4fd59766ad
+		summarizeBy: sum
+		sourceColumn: OrderQty
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sales = Data[ListPrice]*Data[OrderQty]
+		lineageTag: 819216a6-256e-4b3f-90f5-e8cf59e495ec
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Data-1b52782b-1709-4902-a1bc-1d716e86df0b = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\Amala Mary\Desktop\H drive\KSR Datavizon\Power BI\DAX\Bike_Data.xlsx"), null, true),
+				    TrainingSample2_Sheet = Source{[Item="TrainingSample2",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(TrainingSample2_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Region", type text}, {"Country", type text}, {"Customer", type text}, {"Business Segment", type text}, {"Category", type text}, {"Model", type text}, {"Color", type text}, {"SalesDate", type date}, {"ListPrice", type number}, {"UnitPrice", type number}, {"OrderQty", Int64.Type}}),
+				    #"Columns removed by Measure Killer"= Table.SelectColumns(#"Changed Type",{"Region","OrderQty","Business Segment","SalesDate","ListPrice","Country"})
+				in
+				    #"Columns removed by Measure Killer"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

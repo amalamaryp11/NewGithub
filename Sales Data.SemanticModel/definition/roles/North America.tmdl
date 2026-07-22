@@ -1,0 +1,7 @@
+role 'North America'
+	modelPermission: read
+
+	tablePermission Data = [Region] = "North America"
+
+	annotation PBI_Id = ef9aa32bea244acb8f8cbed616a415b4
+

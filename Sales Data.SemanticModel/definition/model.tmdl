@@ -1,0 +1,24 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Data"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Data
+ref table DateTableTemplate_791be10f-586f-4357-9c5f-e7698e179ccf
+ref table LocalDateTable_dcaf5104-ad60-4228-afe3-2ae11853f985
+
+ref role 'North America'
+ref role Europe
+ref role Pacific
+
+ref cultureInfo en-US
+
